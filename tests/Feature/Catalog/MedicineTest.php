@@ -80,3 +80,20 @@ it('searches by generic to show all brands and by exact barcode', function () {
     expect($res)->toHaveCount(1)->and($res[0]['barcode_match'])->toBeTrue()
         ->and($res[0])->not->toHaveKey('purchase_price');
 });
+
+it('lists brand-name matches before generic-name matches', function () {
+    $owner = User::factory()->owner()->create();
+    Medicine::factory()->create(['brand_name' => 'Bexidal', 'generic_name' => 'Mebhydrolin Napadisylate']);
+    Medicine::factory()->create(['brand_name' => 'Napa Extra', 'generic_name' => 'Paracetamol + Caffeine']);
+    Medicine::factory()->create(['brand_name' => 'Anapin', 'generic_name' => 'Napaline']);
+    Medicine::factory()->create(['brand_name' => 'Napa', 'generic_name' => 'Paracetamol']);
+
+    $this->actingAs($owner)->get('/medicines?q=napa')
+        ->assertInertia(fn ($p) => $p->where('medicines.data.0.brand_name', 'Napa')
+            ->where('medicines.data.1.brand_name', 'Napa Extra')
+            ->where('medicines.data.2.brand_name', 'Anapin')
+            ->where('medicines.data.3.brand_name', 'Bexidal'));
+
+    $names = collect($this->actingAs($owner)->getJson('/medicines-search?q=napa')->json())->pluck('brand_name')->all();
+    expect($names)->toBe(['Napa', 'Napa Extra', 'Anapin', 'Bexidal']);
+});

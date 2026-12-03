@@ -130,6 +130,13 @@ class Medicine extends Model
                 $q->orWhere('generic_name', 'like', '% '.$like);
             }
         });
+
+        // Same matches, ranked: exact brand, brand starts with the term, then
+        // generic-name matches. Callers' own orderBy (brand name) sorts within each rank.
+        $query->orderByRaw(
+            'CASE WHEN LOWER(medicines.brand_name) = LOWER(?) THEN 0 WHEN medicines.brand_name LIKE ? THEN 1 WHEN medicines.generic_name LIKE ? THEN 2 ELSE 3 END',
+            [$term, $like, $like],
+        );
     }
 
     /**
