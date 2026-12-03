@@ -43,5 +43,6 @@ yarn-error.log
 /opencode.json
 /opencode.jsonc
 
-# MedEx catalog dataset and its import report (third-party data, not committed)
+# MedEx catalog: the dataset is committed in database/data/medex; import reports are not
 /storage/app/catalog/*.csv
+/database/data/medex/import-report.csv

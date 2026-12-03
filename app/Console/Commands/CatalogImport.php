@@ -8,7 +8,7 @@ use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use InvalidArgumentException;
 
-#[Signature('catalog:import {--path=storage/app/catalog : Folder with medicine.csv, manufacturer.csv and "dosage form.csv"} {--include-herbal : Also import herbal medicines} {--dry-run : Check everything, write nothing (except the report)}')]
+#[Signature('catalog:import {--path=database/data/medex : Folder with medicine.csv, manufacturer.csv and "dosage form.csv"} {--include-herbal : Also import herbal medicines} {--dry-run : Check everything, write nothing (except the report)}')]
 #[Description('Import the MedEx 2022 Bangladesh medicine catalog (names, generics, forms, makers, pack sizes; never prices)')]
 class CatalogImport extends Command
 {

@@ -158,17 +158,13 @@ Open http://localhost:8000 and log in.
 
 ## Medicine catalog
 
-The app does not ship with Bangladesh's medicine list. You can load about 21,000 registered brands from a public dataset scraped from MedEx in 2022.
-
-1. Download the **"Assorted Medicine Dataset of Bangladesh"** from Kaggle (search for that name). Check the dataset's licence and MedEx's terms before using it commercially.
-2. Put these three files in `storage/app/catalog/`: `medicine.csv`, `manufacturer.csv` and `dosage form.csv`. They are git-ignored and never committed.
-3. Run:
+The repo includes a public dataset of about 21,000 registered Bangladeshi medicine brands, scraped from MedEx in 2022 (the "Assorted Medicine Dataset of Bangladesh" on Kaggle). It is in `database/data/medex/` as `medicine.csv`, `manufacturer.csv` and `dosage form.csv`. Check the dataset's licence and MedEx's terms before using it commercially.
 
 ```bash
 php artisan catalog:import --dry-run        # check first: prints the summary, saves nothing
 php artisan catalog:import                  # allopathic medicines only (~21,300 rows, about a second)
 php artisan catalog:import --include-herbal # also the ~350 herbal products
-php artisan catalog:import --path=/other/folder
+php artisan catalog:import --path=/other/folder   # a newer copy of the same three files
 ```
 
 What it imports:
@@ -185,7 +181,7 @@ Re-running the import is safe:
 - Unedited medicines are updated if the file changed.
 - A medicine the owner has edited in the app, or added by hand, is never overwritten.
 
-Duplicates within the file (the first row is kept), herbal rows and incomplete rows are listed with their line number and reason in `storage/app/catalog/import-report.csv`.
+Duplicates within the file (the first row is kept), herbal rows and incomplete rows are listed with their line number and reason in `import-report.csv`, next to the CSV files (not committed).
 
 ## Catalog CSV format
 
