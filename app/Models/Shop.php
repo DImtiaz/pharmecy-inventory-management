@@ -33,8 +33,8 @@ class Shop extends Model
      */
     public static function current(): self
     {
-        return static::query()->orderBy('id')->firstOr(fn () => static::query()->create([
+        return once(fn () => static::query()->orderBy('id')->firstOr(fn () => static::query()->create([
             'name' => config('app.name'),
-        ]));
+        ])));
     }
 }

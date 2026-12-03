@@ -12,9 +12,9 @@ Read this file and DECISIONS.md first after a restart. `[x]` = done.
 - [x] Commit "Phase 1"
 
 ## Phase 2 — Database
-- [ ] Migrations: shops, settings, users(role/shop/locale), manufacturers, categories, medicines, medicine_barcodes, suppliers, customers, batches, stock_movements, purchases, purchase_items, purchase_drafts, supplier_payments, supplier_returns(+items), sales, sale_items, sale_item_batches, sale_payments, held_bills, customer_payments, customer_returns(+items), stock_adjustments(+items), number_sequences, sms_logs
-- [ ] Models + relations + factories
-- [ ] Commit "Phase 2"
+- [x] Migrations: shops, settings, users(role/shop/locale), manufacturers, categories, medicines, medicine_barcodes, suppliers, customers, batches, stock_movements, purchases, purchase_items, purchase_drafts, supplier_payments, supplier_returns(+items), sales, sale_items, sale_item_batches, sale_payments, held_bills, customer_payments, customer_returns(+items), stock_adjustments(+items), number_sequences, sms_logs
+- [x] Models + relations + factories
+- [x] Commit "Phase 2"
 
 ## Phase 3 — Stock ledger
 - [ ] StockLedger service (row lock, movement + cached qty in one transaction)

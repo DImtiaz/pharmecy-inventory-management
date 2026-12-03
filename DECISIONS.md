@@ -14,3 +14,10 @@
 | 10 | Starter kit's Bunny-CDN font removed. | Spec: no font CDN. |
 | 11 | Email verification disabled; root URL redirects to dashboard; starter-kit welcome page removed. | Users are created by the owner, there is no mail setup in a shop. |
 | 12 | Shop settings screen lives at `/shop-settings` (kit already uses `/settings/*` for the personal profile). | Avoid route clash. |
+| 13 | Unit model: `units_per_strip` = pieces per strip; `strips_per_box` = strips per box, or pieces per box when there is no strip level (e.g. a box of 10 vials). Both null = single unit (bottle). | Covers tablets, vials and syrups with the two spec'd columns. |
+| 14 | Extra movement types `purchase_void` and `sale_void` for reversals. | Keeps reversals visible in the ledger and distinct from returns. |
+| 15 | `stock_movements.balance_after` column stored per movement. | Makes movement history readable and `stock:verify` checks easy. |
+| 16 | Purchase items keep a `bonus_qty` (free pieces) column. | Common BD practice ("10+1" bonus); costs spread over paid pieces only when entered. |
+| 17 | Sale lines store the batches they drew from in `sale_item_batches` (with cost). | One line may split across two batches (FEFO); returns and profit need the exact batch. |
+| 18 | Running numbers (INV/PUR/SR/CR/ADJ) come from a locked `number_sequences` table, reset yearly. | Gap-free, concurrency-safe numbering like `INV-2026-000001`. |
+| 19 | Purchase/sale per-piece prices stored at 2 decimals as the spec says; line totals are computed from pack price × packs, so invoice totals stay exact. | Spec fixes money at decimal(12,2). |
