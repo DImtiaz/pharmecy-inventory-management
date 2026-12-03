@@ -3,6 +3,7 @@
 use App\Http\Controllers\CatalogImportController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\CustomerReturnController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\LookupController;
@@ -10,6 +11,7 @@ use App\Http\Controllers\MedicineController;
 use App\Http\Controllers\OpeningStockController;
 use App\Http\Controllers\PosController;
 use App\Http\Controllers\PurchaseController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SaleController;
 use App\Http\Controllers\Stock\AdjustmentController;
 use App\Http\Controllers\Stock\ReorderController;
@@ -23,7 +25,7 @@ use Illuminate\Support\Facades\Route;
 Route::redirect('/', '/dashboard')->name('home');
 
 Route::middleware(['auth'])->group(function () {
-    Route::inertia('dashboard', 'dashboard')->name('dashboard');
+    Route::get('dashboard', DashboardController::class)->name('dashboard');
     Route::patch('locale', [LocaleController::class, 'update'])->name('locale.update');
 
     /*
@@ -81,6 +83,11 @@ Route::middleware(['auth'])->group(function () {
         Route::get('reorder', [ReorderController::class, 'index'])->name('reorder.index');
         Route::get('reorder/csv', [ReorderController::class, 'csv'])->name('reorder.csv');
         Route::get('reorder/pdf', [ReorderController::class, 'pdf'])->name('reorder.pdf');
+
+        Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
+        Route::get('reports/{report}', [ReportController::class, 'show'])->name('reports.show');
+        Route::get('reports/{report}/csv', [ReportController::class, 'csv'])->name('reports.csv');
+        Route::get('reports/{report}/pdf', [ReportController::class, 'pdf'])->name('reports.pdf');
     });
 
     // Shared by owner and salesman.

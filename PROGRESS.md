@@ -59,9 +59,9 @@ Read this file and DECISIONS.md first after a restart. `[x]` = done.
 - [x] Commit "Phase 8"
 
 ## Phase 9 — Dashboard & reports
-- [ ] Role-aware dashboard + alerts + bell
-- [ ] Reports + CSV/PDF export
-- [ ] Commit "Phase 9"
+- [x] Role-aware dashboard + alerts + bell
+- [x] Reports + CSV/PDF export
+- [x] Commit "Phase 9"
 
 ## Phase 10 — Ops
 - [ ] Activity log, SMS log service, scheduled jobs, backups, demo:reset, full demo seeders

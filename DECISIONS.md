@@ -50,3 +50,7 @@
 | 46 | Stock and expiry screens are open to salesmen (they need stock and near-expiry), but purchase price, supplier and cost valuation are stripped from their props. Adjustments, counts and the reorder list are owner-only. | Spec role split. |
 | 47 | Damage/lost/write-off quantities are entered in pieces; a stock count posts `adjustment_count` movements (+ or −) only for batches whose count differs, as one ADJ document with the rack/category as scope. | Pieces are exact; one document per count is easy to audit. |
 | 48 | Reorder suggested qty = (reorder level − stock) + last 30 days' net sales, at least the reorder level, rounded up to whole largest packs. | Covers a month of demand plus the safety level. |
+| 49 | Profit = (sales total − customer-return refunds) − (sale cost − returned cost), where cost is the sum of each sold batch's purchase price. Voided sales are excluded. | Spec: profit by batch purchase price; returns undo both sides. |
+| 50 | "Baki overdue" = customer with baki and no payment for 30 days (or, if never paid, oldest credit sale older than 30 days). | Spec does not define overdue; 30 days is the common monthly khata cycle. |
+| 51 | All reports share one tabular shape (columns/rows/totals/chart) so one screen, one CSV writer and one PDF template serve all ten. Default range: last 30 days. | Less code, consistent exports. |
+| 52 | Reports are owner-only as a whole; the salesman dashboard shows bill counts and alerts but no money totals, profit or supplier dues. | Spec role split. |
