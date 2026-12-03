@@ -30,3 +30,9 @@
 | 26 | Import accepts common short dosage forms (`tab`, `cap`, `syp`, `inj` …). | Real BD price lists use these abbreviations. |
 | 27 | Manufacturers and categories share one simple "lookups" screen (`/lookups/{type}`), linked from Medicines. | They are name-only tables; avoids two identical screens. |
 | 28 | Tests run with `withoutVite()`. | Page tests must not need a frontend build. |
+| 29 | Purchase entry prices (purchase price and MRP) are typed **per chosen pack unit** (box/strip/piece), as printed on the invoice; the server converts to per-piece. Changing the unit rescales both prices. | Matches how depots invoice; fewer mental conversions. |
+| 30 | Purchase warnings are computed on the server (`PurchaseWarnings`) and fetched live (debounced) plus shown again on the review step. | One source of truth for the rules; testable. |
+| 31 | Owner "edit" of a saved purchase = void (reversing `purchase_void` movements) + new corrected purchase linked by `replaces_purchase_id`, in one transaction. A purchase whose stock was already sold cannot be voided/edited. | Spec: edits only via reversing movements, never silent overwrite. |
+| 32 | Voiding a purchase keeps any payment made with it; that money then shows as supplier credit (negative due). | Money really was paid; owner settles it with the supplier. |
+| 33 | Opening stock import matches medicines by barcode, else brand name (+ strength when given); ambiguous names are reported. Valid rows import in one transaction, others are reported. Expired batches are allowed (they exist on shelves) and flagged in the preview. | Practical for first-day setup. |
+| 34 | Draft = one per user, autosaved every 5 s while dirty, restored on the create page, deleted when the purchase is saved. Photos are not part of the draft. | Survives reloads/power cuts as the spec asks. |

@@ -32,14 +32,15 @@ Read this file and DECISIONS.md first after a restart. `[x]` = done.
 - [x] Commit "Phase 4"
 
 ## Phase 5 — Purchases
-- [ ] Guided purchase entry (autocomplete, last values, packs, MM/YY expiry, warnings, review, drafts, photo)
-- [ ] Purchase list/detail, void/edit by owner via reversing movements
-- [ ] Supplier payments (UI dialog built in phase 4; backend in phase 5)
-- [ ] Opening stock import (preview + errors, all-or-nothing)
-- [ ] Tests
-- [ ] Commit "Phase 5"
+- [x] Guided purchase entry (autocomplete, last values, packs, MM/YY expiry, warnings, review, drafts, photo)
+- [x] Purchase list/detail, void/edit by owner via reversing movements
+- [x] Supplier payments 
+- [x] Opening stock import (preview + errors, all-or-nothing)
+- [x] Tests
+- [x] Commit "Phase 5"
 
 ## Phase 6 — POS
+- [ ] PDF service (mPDF) + purchase PDF + supplier payment receipt (links already in UI)
 - [ ] POS screen (keyboard-first, scanner, FEFO, units, discounts w/ cap, split payments, hold bill)
 - [ ] Sales list/detail, thermal receipt + A5 PDF, void
 - [ ] Tests

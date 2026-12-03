@@ -4,7 +4,10 @@ use App\Http\Controllers\CatalogImportController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\LookupController;
 use App\Http\Controllers\MedicineController;
+use App\Http\Controllers\OpeningStockController;
+use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\SupplierPaymentController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/dashboard')->name('home');
@@ -34,6 +37,22 @@ Route::middleware(['auth'])->group(function () {
         Route::delete('lookups/{type}/{id}', [LookupController::class, 'destroy'])->name('lookups.destroy');
 
         Route::resource('suppliers', SupplierController::class);
+        Route::post('suppliers/{supplier}/payments', [SupplierPaymentController::class, 'store'])->name('suppliers.payments.store');
+
+        Route::post('purchases/check', [PurchaseController::class, 'check'])->name('purchases.check');
+        Route::get('purchases/last-values/{medicine}', [PurchaseController::class, 'lastValues'])->name('purchases.last-values');
+        Route::put('purchases/draft', [PurchaseController::class, 'saveDraft'])->name('purchases.draft.save');
+        Route::delete('purchases/draft', [PurchaseController::class, 'discardDraft'])->name('purchases.draft.discard');
+        Route::post('purchases/{purchase}/void', [PurchaseController::class, 'void'])->name('purchases.void');
+        Route::get('purchases/{purchase}/photo', [PurchaseController::class, 'photo'])->name('purchases.photo');
+        // POST for update too: the form carries an optional photo upload.
+        Route::post('purchases/{purchase}', [PurchaseController::class, 'update'])->name('purchases.update');
+        Route::resource('purchases', PurchaseController::class)->only(['index', 'create', 'store', 'show', 'edit']);
+
+        Route::get('stock/opening', [OpeningStockController::class, 'create'])->name('stock.opening');
+        Route::get('stock/opening/template', [OpeningStockController::class, 'template'])->name('stock.opening.template');
+        Route::post('stock/opening/preview', [OpeningStockController::class, 'preview'])->name('stock.opening.preview');
+        Route::post('stock/opening', [OpeningStockController::class, 'store'])->name('stock.opening.store');
     });
 
     // Shared by owner and salesman.
