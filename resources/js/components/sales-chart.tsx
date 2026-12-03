@@ -16,8 +16,8 @@ export function SalesChart({ data, valueLabel, value2Label, height = 260 }: { da
                         <XAxis dataKey="label" tickLine={false} axisLine={false} fontSize={11} tickFormatter={(v: string) => v.slice(5)} />
                         <YAxis tickLine={false} axisLine={false} fontSize={11} width={56} />
                         <Tooltip formatter={(v) => money(Number(v))} />
-                        <Bar dataKey="value" name={valueLabel} fill="#0a7d5a" radius={[3, 3, 0, 0]} />
-                        <Line dataKey="value2" name={value2Label} stroke="#d97706" strokeWidth={2} dot={false} />
+                        <Bar dataKey="value" name={valueLabel} fill="#0a7d5a" radius={[3, 3, 0, 0]} isAnimationActive={false} />
+                        <Line dataKey="value2" name={value2Label} stroke="#d97706" strokeWidth={2} dot={false} isAnimationActive={false} />
                     </ComposedChart>
                 ) : (
                     <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
@@ -25,7 +25,7 @@ export function SalesChart({ data, valueLabel, value2Label, height = 260 }: { da
                         <XAxis dataKey="label" tickLine={false} axisLine={false} fontSize={11} />
                         <YAxis tickLine={false} axisLine={false} fontSize={11} width={56} />
                         <Tooltip formatter={(v) => money(Number(v))} />
-                        <Bar dataKey="value" name={valueLabel} fill="#0a7d5a" radius={[3, 3, 0, 0]} />
+                        <Bar dataKey="value" name={valueLabel} fill="#0a7d5a" radius={[3, 3, 0, 0]} isAnimationActive={false} />
                     </BarChart>
                 )}
             </ResponsiveContainer>

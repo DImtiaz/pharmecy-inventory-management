@@ -15,13 +15,13 @@ export default function PosLayout({ children }: { children: ReactNode }) {
                 <div className="flex size-7 items-center justify-center rounded bg-emerald-600 text-white">
                     <Pill className="size-4" />
                 </div>
-                <span className="font-semibold">{shop?.name}</span>
-                <span className="text-sm text-muted-foreground">· {t('POS')}</span>
+                <span className="truncate font-semibold">{shop?.name}</span>
+                <span className="hidden text-sm text-muted-foreground sm:inline">· {t('POS')}</span>
                 <span className="ml-auto hidden text-xs text-muted-foreground md:block">
                     F2 {t('search')} · +/− {t('qty')} · Del {t('remove')} · F4 {t('hold')} · F8 {t('new')} · F9 {t('pay')}
                 </span>
-                <span className="text-sm">{auth.user.name}</span>
-                <Button variant="ghost" size="sm" asChild>
+                <span className="ml-auto hidden text-sm sm:inline md:ml-0">{auth.user.name}</span>
+                <Button variant="ghost" size="sm" className="ml-auto sm:ml-0" asChild>
                     <Link href="/dashboard">
                         <LayoutGrid /> {t('Dashboard')}
                     </Link>

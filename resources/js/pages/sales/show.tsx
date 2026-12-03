@@ -34,7 +34,7 @@ type Sale = {
     voided_at: string | null;
     voided_by: string | null;
     void_reason: string | null;
-    profit: string | null;
+    profit?: string;
     items: {
         id: number;
         medicine_id: number;
@@ -150,7 +150,7 @@ export default function SaleShow({ sale: s }: { sale: Sale }) {
                             {num(s.change_amount) > 0 && (
                                 <TableRow><TableCell colSpan={5} className="text-right">{t('Change')}</TableCell><TableCell className="text-right">{money(s.change_amount)}</TableCell></TableRow>
                             )}
-                            {s.profit !== null && (
+                            {s.profit !== undefined && (
                                 <TableRow><TableCell colSpan={5} className="text-right text-emerald-700">{t('Profit')}</TableCell><TableCell className="text-right text-emerald-700">{money(s.profit)}</TableCell></TableRow>
                             )}
                         </TableFooter>

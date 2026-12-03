@@ -62,3 +62,8 @@
 | 58 | Daily `alerts:daily` (08:00) writes the alert summary to the activity log and, only if the owner turns it on in Settings, queues baki reminders for overdue customers through the SMS service (log driver). Nightly `stock:verify` at 03:00. | Safe by default: no SMS leaves the system. |
 | 59 | Baki reminder text is Bangla first with an English line after it in the same message. | Spec: "Bangla with English fallback". |
 | 60 | Owner cannot demote or deactivate their own account. Deactivated users are logged out on their next request. | Avoids locking the shop out. |
+| 61 | App-wide shortcuts: Alt+1…8 jump to the main screens, `/` focuses the page's search box, `?` shows a help dialog; clickable table rows are focusable and open with Enter. The POS keeps its own F-key set. | Spec: keyboard pass; Alt+digit does not clash with browser or POS keys. |
+| 62 | Breadcrumb titles and report column labels go through `t()` too; `lang/bn.json` covers every UI string (≈560 keys). Medicine names stay English. | Spec: Bangla toggle; medicine names as printed on packs. |
+| 63 | Charts render without animation. | Faster on low-end shop PCs and steady for screenshots. |
+| 64 | A smoke test seeds the full demo and opens every screen as owner and salesman, and scans salesman responses for cost/profit fields. | Catches leaks and 500s that unit tests miss. |
+| 65 | README screenshots were taken with a throwaway Playwright install outside the project (no new project dependency). | Spec asks for screenshots; no package added. |

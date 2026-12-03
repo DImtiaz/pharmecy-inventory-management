@@ -172,7 +172,7 @@ it('never sends cost or profit to a salesman on the sale page', function () {
     $sale = sell($this->salesman, [['medicine_id' => $this->medicine->id, 'unit' => 'piece', 'unit_qty' => 2]]);
 
     $this->actingAs($this->salesman)->get("/sales/{$sale->id}")
-        ->assertInertia(fn (Assert $p) => $p->where('sale.profit', null)->missing('sale.cost_total'));
+        ->assertInertia(fn (Assert $p) => $p->missing('sale.profit')->missing('sale.cost_total'));
 
     $this->actingAs($this->owner)->get("/sales/{$sale->id}")
         ->assertInertia(fn (Assert $p) => $p->where('sale.profit', '2.00'));

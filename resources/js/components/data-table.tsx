@@ -74,12 +74,22 @@ export function DataTable<T>({
                                 <TableRow
                                     key={row.id}
                                     className={cn(
-                                        onRowClick && 'cursor-pointer',
+                                        onRowClick && 'cursor-pointer focus-visible:bg-muted focus-visible:outline-none',
                                         rowClassName?.(row.original),
                                     )}
                                     onClick={
                                         onRowClick
                                             ? () => onRowClick(row.original)
+                                            : undefined
+                                    }
+                                    tabIndex={onRowClick ? 0 : undefined}
+                                    onKeyDown={
+                                        onRowClick
+                                            ? (e) => {
+                                                  if (e.key === 'Enter') {
+                                                      onRowClick(row.original);
+                                                  }
+                                              }
                                             : undefined
                                     }
                                 >
