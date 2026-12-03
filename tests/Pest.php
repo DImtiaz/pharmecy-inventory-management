@@ -1,5 +1,9 @@
 <?php
 
+use App\Enums\MovementType;
+use App\Models\Batch;
+use App\Models\Medicine;
+use App\Services\Stock\StockLedger;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -17,6 +21,9 @@ use Tests\TestCase;
 pest()->extend(TestCase::class)
     ->use(RefreshDatabase::class)
     ->in('Feature');
+
+// Concurrency tests manage their own file database (no RefreshDatabase).
+pest()->extend(TestCase::class)->in('Concurrency');
 
 /*
 |--------------------------------------------------------------------------
@@ -47,4 +54,17 @@ expect()->extend('toBeOne', function () {
 function something()
 {
     // ..
+}
+
+/**
+ * Put stock in through the ledger (the only legal way) and return the batch.
+ */
+function stockIn(Medicine $medicine, int $pieces, ?string $expiry = null, string $batchNo = 'B1', float $cost = 2.0, float $mrp = 2.5): Batch
+{
+    return app(StockLedger::class)->receive($medicine, [
+        'batch_no' => $batchNo,
+        'expiry_date' => $expiry ?? now()->addYear()->endOfMonth()->toDateString(),
+        'purchase_price' => $cost,
+        'mrp' => $mrp,
+    ], $pieces, MovementType::Opening);
 }

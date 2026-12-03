@@ -21,3 +21,8 @@
 | 17 | Sale lines store the batches they drew from in `sale_item_batches` (with cost). | One line may split across two batches (FEFO); returns and profit need the exact batch. |
 | 18 | Running numbers (INV/PUR/SR/CR/ADJ) come from a locked `number_sequences` table, reset yearly. | Gap-free, concurrency-safe numbering like `INV-2026-000001`. |
 | 19 | Purchase/sale per-piece prices stored at 2 decimals as the spec says; line totals are computed from pack price × packs, so invoice totals stay exact. | Spec fixes money at decimal(12,2). |
+| 20 | SQLite connection uses `transaction_mode = IMMEDIATE` (+ WAL, busy timeout). | SQLite ignores `FOR UPDATE`; IMMEDIATE takes the write lock at BEGIN so concurrent sales serialise like MySQL row locks. |
+| 21 | The concurrency test forks two real PHP processes (pcntl) against a file SQLite DB; it lives in its own `tests/Concurrency` suite without RefreshDatabase. | A transaction-wrapped in-memory DB cannot show real concurrency. |
+| 22 | Restocking an existing batch sets its purchase price to the weighted average of old stock and new stock; MRP takes the new value. | Keeps profit (cost by batch purchase price) correct when the same batch is bought twice at different prices. |
+| 23 | Ledger itself hard-blocks `sale` movements on expired batches (in addition to FEFO). | Defence in depth for the "expired can never be sold" rule. |
+| 24 | Date columns use a `DateOnly` cast (stored `Y-m-d`). | Laravel's `date` cast stores a time part, which broke batch identity lookups on SQLite. |

@@ -38,10 +38,12 @@ return [
             'database' => env('DB_DATABASE', database_path('database.sqlite')),
             'prefix' => '',
             'foreign_key_constraints' => env('DB_FOREIGN_KEYS', true),
-            'busy_timeout' => null,
-            'journal_mode' => null,
+            'busy_timeout' => 10000,
+            'journal_mode' => env('DB_JOURNAL_MODE', 'WAL'),
             'synchronous' => null,
-            'transaction_mode' => 'DEFERRED',
+            // IMMEDIATE takes the write lock at BEGIN, so concurrent sales serialise
+            // on SQLite the same way SELECT ... FOR UPDATE serialises them on MySQL.
+            'transaction_mode' => 'IMMEDIATE',
         ],
 
         'mysql' => [

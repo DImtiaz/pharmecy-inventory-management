@@ -17,12 +17,13 @@ Read this file and DECISIONS.md first after a restart. `[x]` = done.
 - [x] Commit "Phase 2"
 
 ## Phase 3 — Stock ledger
-- [ ] StockLedger service (row lock, movement + cached qty in one transaction)
-- [ ] UnitConverter
-- [ ] FefoAllocator
-- [ ] `stock:verify` command
-- [ ] Tests: ledger, units, FEFO, concurrency, verify
-- [ ] Commit "Phase 3"
+- [x] StockLedger service (row lock, movement + cached qty in one transaction)
+- [x] UnitConverter
+- [x] FefoAllocator
+- [x] `stock:verify` command
+- [x] Tests: ledger, units, FEFO, concurrency, verify
+- [x] NumberGenerator (INV-2026-000001) + SettingsService
+- [x] Commit "Phase 3"
 
 ## Phase 4 — Master data
 - [ ] Medicines CRUD + search endpoint + list filters + detail

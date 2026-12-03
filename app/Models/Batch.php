@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Casts\DateOnly;
 use App\Models\Concerns\BelongsToShop;
 use Carbon\CarbonImmutable;
 use Database\Factories\BatchFactory;
@@ -39,8 +40,8 @@ class Batch extends Model
     protected function casts(): array
     {
         return [
-            'mfg_date' => 'date',
-            'expiry_date' => 'date',
+            'mfg_date' => DateOnly::class,
+            'expiry_date' => DateOnly::class,
             'purchase_price' => 'decimal:2',
             'mrp' => 'decimal:2',
             'qty_on_hand' => 'integer',

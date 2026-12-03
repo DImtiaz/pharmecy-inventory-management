@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Casts\DateOnly;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -12,8 +13,8 @@ class PurchaseItem extends Model
     protected function casts(): array
     {
         return [
-            'expiry_date' => 'date',
-            'mfg_date' => 'date',
+            'expiry_date' => DateOnly::class,
+            'mfg_date' => DateOnly::class,
             'pack_price' => 'decimal:2',
             'unit_cost' => 'decimal:2',
             'mrp' => 'decimal:2',

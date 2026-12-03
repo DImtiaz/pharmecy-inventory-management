@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Casts\DateOnly;
 use App\Models\Concerns\BelongsToShop;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -16,7 +17,7 @@ class SupplierPayment extends Model
     {
         return [
             'amount' => 'decimal:2',
-            'paid_on' => 'date',
+            'paid_on' => DateOnly::class,
         ];
     }
 
