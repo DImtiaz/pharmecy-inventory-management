@@ -26,15 +26,15 @@ Read this file and DECISIONS.md first after a restart. `[x]` = done.
 - [x] Commit "Phase 3"
 
 ## Phase 4 — Master data
-- [ ] Medicines CRUD + search endpoint + list filters + detail
-- [ ] Manufacturers, categories, suppliers CRUD
-- [ ] Catalog import (CSV/XLSX) + sample template + tests
-- [ ] Commit "Phase 4"
+- [x] Medicines CRUD + search endpoint + list filters + detail
+- [x] Manufacturers, categories, suppliers CRUD
+- [x] Catalog import (CSV/XLSX) + sample template + tests
+- [x] Commit "Phase 4"
 
 ## Phase 5 — Purchases
 - [ ] Guided purchase entry (autocomplete, last values, packs, MM/YY expiry, warnings, review, drafts, photo)
 - [ ] Purchase list/detail, void/edit by owner via reversing movements
-- [ ] Supplier payments
+- [ ] Supplier payments (UI dialog built in phase 4; backend in phase 5)
 - [ ] Opening stock import (preview + errors, all-or-nothing)
 - [ ] Tests
 - [ ] Commit "Phase 5"

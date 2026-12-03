@@ -26,3 +26,7 @@
 | 22 | Restocking an existing batch sets its purchase price to the weighted average of old stock and new stock; MRP takes the new value. | Keeps profit (cost by batch purchase price) correct when the same batch is bought twice at different prices. |
 | 23 | Ledger itself hard-blocks `sale` movements on expired batches (in addition to FEFO). | Defence in depth for the "expired can never be sold" rule. |
 | 24 | Date columns use a `DateOnly` cast (stored `Y-m-d`). | Laravel's `date` cast stores a time part, which broke batch identity lookups on SQLite. |
+| 25 | Catalog import: valid rows are imported in one transaction, invalid rows are listed and skipped; any exception rolls back everything. Re-importing updates a medicine matched by barcode, else by brand + strength + form. | Matches "valid rows import, bad rows reported, nothing half-imported"; lets the owner refresh prices/racks from a new list. |
+| 26 | Import accepts common short dosage forms (`tab`, `cap`, `syp`, `inj` …). | Real BD price lists use these abbreviations. |
+| 27 | Manufacturers and categories share one simple "lookups" screen (`/lookups/{type}`), linked from Medicines. | They are name-only tables; avoids two identical screens. |
+| 28 | Tests run with `withoutVite()`. | Page tests must not need a frontend build. |

@@ -1,0 +1,5 @@
+brand_name,generic_name,strength,dosage_form,manufacturer,category,barcode,units_per_strip,strips_per_box,mrp,reorder_level,rack_location,prescription_required,controlled
+Fevorin,Paracetamol,500 mg,tablet,Example Pharma Ltd,Analgesic,8941000000011,10,20,1.20,100,A1,no,no
+Gastrocid,Omeprazole,20 mg,capsule,Example Pharma Ltd,Antiulcerant,8941000000028,10,10,6.00,50,A2,no,no
+Coughlin,Dextromethorphan,10 mg/5 ml,syrup,Sample Labs,Cough & Cold,8941000000035|8941000000042,,,85.00,10,C1,no,no
+Moxilin,Amoxicillin,500 mg,capsule,Sample Labs,Antibiotic,,10,10,12.00,40,B3,yes,no
