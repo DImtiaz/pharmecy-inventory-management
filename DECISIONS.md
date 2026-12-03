@@ -43,3 +43,7 @@
 | 39 | POS default sale unit is strip when the medicine has strips, else the smallest unit. Out-of-stock picks auto-search the generic name to offer other brands. | Most common counter sale in BD; spec's "generic shows all brands". |
 | 40 | Thermal receipt is an HTML page (`/sales/{id}/receipt`) styled for 80 mm (58 mm if set) that calls `window.print()`; A5 PDF via mPDF. | Spec: browser print for thermal; PDF for A5. |
 | 41 | POS uses its own full-screen layout (no sidebar) and native selects for speed/keyboard use. Shortcuts: F2 search, +/− qty, Del remove, Alt+↑/↓ select line, F4 hold, F7 reprint last, F8 new, F9 pay. | Keyboard-first at a 1366×768 counter. |
+| 42 | Customer return quantities are entered in pieces; stock goes back to the batches the line was sold from (newest-expiry first). Damaged returns are recorded as `customer_return` (+) then `adjustment_damage` (−) on the same batch. | Exact "same batch" rule with a full ledger trail. |
+| 43 | Refund = the line's net paid price per piece; the last return of a line refunds the exact remainder. "Adjust against baki" is only allowed up to the customer's current baki. | Refunds never exceed what was paid; no negative baki. |
+| 44 | Salesmen may create/edit customers and receive baki payments; only the owner can delete a customer, and not while baki remains. | Spec gives salesmen baki collection; deletion is destructive. |
+| 45 | Supplier returns are valued at the batch purchase price and reduce the supplier due by that amount. | Matches how depots credit returns. |

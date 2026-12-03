@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\CatalogImportController;
+use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\CustomerReturnController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\LookupController;
@@ -11,6 +13,7 @@ use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\SaleController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\SupplierPaymentController;
+use App\Http\Controllers\SupplierReturnController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/dashboard')->name('home');
@@ -56,6 +59,9 @@ Route::middleware(['auth'])->group(function () {
         Route::get('supplier-payments/{payment}/pdf', [DocumentController::class, 'supplierPayment'])->name('supplier-payments.pdf');
         Route::post('sales/{sale}/void', [SaleController::class, 'void'])->name('sales.void');
 
+        Route::delete('customers/{customer}', [CustomerController::class, 'destroy'])->name('customers.destroy');
+        Route::resource('supplier-returns', SupplierReturnController::class)->only(['index', 'create', 'store', 'show']);
+
         Route::get('stock/opening', [OpeningStockController::class, 'create'])->name('stock.opening');
         Route::get('stock/opening/template', [OpeningStockController::class, 'template'])->name('stock.opening.template');
         Route::post('stock/opening/preview', [OpeningStockController::class, 'preview'])->name('stock.opening.preview');
@@ -70,6 +76,14 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('pos/held/{heldBill}', [PosController::class, 'releaseHeld'])->name('pos.held.release');
     Route::get('pos/customers', [PosController::class, 'customers'])->name('pos.customers');
     Route::post('pos/customers', [PosController::class, 'createCustomer'])->name('pos.customers.store');
+
+    Route::resource('customers', CustomerController::class)->except(['destroy']);
+    Route::post('customers/{customer}/payments', [CustomerController::class, 'pay'])->name('customers.payments.store');
+    Route::get('customer-payments/{payment}/pdf', [DocumentController::class, 'customerPayment'])->name('customer-payments.pdf');
+    Route::get('sales/{sale}/return', [CustomerReturnController::class, 'create'])->name('customer-returns.create');
+    Route::post('sales/{sale}/return', [CustomerReturnController::class, 'store'])->name('customer-returns.store');
+    Route::get('customer-returns', [CustomerReturnController::class, 'index'])->name('customer-returns.index');
+    Route::get('customer-returns/{customerReturn}', [CustomerReturnController::class, 'show'])->name('customer-returns.show');
 
     Route::get('sales', [SaleController::class, 'index'])->name('sales.index');
     Route::get('sales/{sale}', [SaleController::class, 'show'])->name('sales.show');

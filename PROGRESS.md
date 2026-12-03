@@ -47,10 +47,10 @@ Read this file and DECISIONS.md first after a restart. `[x]` = done.
 - [x] Commit "Phase 6"
 
 ## Phase 7 — Customers & returns
-- [ ] Customers CRUD, baki, payments
-- [ ] Customer returns, supplier returns
-- [ ] Tests
-- [ ] Commit "Phase 7"
+- [x] Customers CRUD, baki, payments
+- [x] Customer returns, supplier returns
+- [x] Tests
+- [x] Commit "Phase 7"
 
 ## Phase 8 — Stock
 - [ ] Stock views (by medicine / batch), expiry view
