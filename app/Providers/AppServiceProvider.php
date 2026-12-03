@@ -4,6 +4,8 @@ namespace App\Providers;
 
 use App\Models\User;
 use App\Services\SettingsService;
+use App\Services\Sms\LogSmsDriver;
+use App\Services\Sms\SmsService;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -19,6 +21,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->scoped(SettingsService::class);
+        $this->app->bind(SmsService::class, LogSmsDriver::class);
     }
 
     /**
@@ -38,8 +41,9 @@ class AppServiceProvider extends ServiceProvider
     {
         Date::use(CarbonImmutable::class);
 
+        // The live demo needs `demo:reset` (migrate:fresh) in production.
         DB::prohibitDestructiveCommands(
-            app()->isProduction(),
+            app()->isProduction() && ! config('pharmacy.demo_mode'),
         );
 
         Password::defaults(fn (): ?Password => app()->isProduction()

@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Controllers\Admin\ActivityController;
+use App\Http\Controllers\Admin\BackupController;
+use App\Http\Controllers\Admin\ShopSettingsController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\CatalogImportController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\CustomerReturnController;
@@ -84,6 +88,15 @@ Route::middleware(['auth'])->group(function () {
         Route::get('reorder/csv', [ReorderController::class, 'csv'])->name('reorder.csv');
         Route::get('reorder/pdf', [ReorderController::class, 'pdf'])->name('reorder.pdf');
 
+        Route::resource('users', UserController::class)->except(['show', 'destroy']);
+        Route::get('shop-settings', [ShopSettingsController::class, 'edit'])->name('shop-settings.edit');
+        Route::post('shop-settings', [ShopSettingsController::class, 'update'])->name('shop-settings.update');
+        Route::get('activity', [ActivityController::class, 'index'])->name('activity.index');
+        Route::get('sms-logs', [ActivityController::class, 'sms'])->name('sms-logs.index');
+        Route::get('backups', [BackupController::class, 'index'])->name('backups.index');
+        Route::post('backups', [BackupController::class, 'store'])->name('backups.store');
+        Route::get('backups/{file}', [BackupController::class, 'download'])->name('backups.download');
+
         Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
         Route::get('reports/{report}', [ReportController::class, 'show'])->name('reports.show');
         Route::get('reports/{report}/csv', [ReportController::class, 'csv'])->name('reports.csv');
@@ -100,6 +113,8 @@ Route::middleware(['auth'])->group(function () {
     Route::post('pos/customers', [PosController::class, 'createCustomer'])->name('pos.customers.store');
 
     Route::resource('customers', CustomerController::class)->except(['destroy']);
+    Route::post('customers/{customer}/remind', [CustomerController::class, 'remind'])->name('customers.remind');
+    Route::get('shop-settings/logo', [ShopSettingsController::class, 'logo'])->name('shop-settings.logo');
     Route::post('customers/{customer}/payments', [CustomerController::class, 'pay'])->name('customers.payments.store');
     Route::get('customer-payments/{payment}/pdf', [DocumentController::class, 'customerPayment'])->name('customer-payments.pdf');
     Route::get('sales/{sale}/return', [CustomerReturnController::class, 'create'])->name('customer-returns.create');

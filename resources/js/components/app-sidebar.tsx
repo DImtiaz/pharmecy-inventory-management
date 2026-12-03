@@ -1,6 +1,8 @@
 import { Link } from '@inertiajs/react';
 import {
     Activity,
+    DatabaseBackup,
+    MessageSquareText,
     BarChart3,
     Boxes,
     ClipboardList,
@@ -112,6 +114,18 @@ const navGroups: NavGroup[] = [
                 title: 'Activity log',
                 href: '/activity',
                 icon: Activity,
+                ownerOnly: true,
+            },
+            {
+                title: 'SMS log',
+                href: '/sms-logs',
+                icon: MessageSquareText,
+                ownerOnly: true,
+            },
+            {
+                title: 'Backups',
+                href: '/backups',
+                icon: DatabaseBackup,
                 ownerOnly: true,
             },
         ],

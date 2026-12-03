@@ -2,24 +2,22 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     /**
-     * Seed the application's database.
+     * Demo mode (or local development) gets the full Shapla Pharmacy demo data.
+     * A real install gets only the shop and one owner account.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        if (config('pharmacy.demo_mode') || app()->environment('local', 'testing')) {
+            $this->call(DemoSeeder::class);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+            return;
+        }
+
+        $this->call(InitialSeeder::class);
     }
 }

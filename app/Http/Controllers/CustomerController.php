@@ -6,6 +6,7 @@ use App\Http\Requests\CustomerRequest;
 use App\Models\Customer;
 use App\Services\Accounts\CustomerAccounts;
 use App\Services\Accounts\CustomerPaymentService;
+use App\Services\Sms\BakiReminderService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -136,5 +137,15 @@ class CustomerController extends Controller
             'address' => $c->address,
             'due' => number_format((float) ($c->due ?? 0), 2, '.', ''),
         ];
+    }
+
+    public function remind(Request $request, Customer $customer, BakiReminderService $reminders): RedirectResponse
+    {
+        return $this->attempt(function () use ($request, $customer, $reminders) {
+            $reminders->send($customer, $request->user()->id);
+            $this->toast(__('Reminder logged for :phone.', ['phone' => $customer->phone]));
+
+            return back();
+        });
     }
 }

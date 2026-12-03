@@ -54,3 +54,11 @@
 | 50 | "Baki overdue" = customer with baki and no payment for 30 days (or, if never paid, oldest credit sale older than 30 days). | Spec does not define overdue; 30 days is the common monthly khata cycle. |
 | 51 | All reports share one tabular shape (columns/rows/totals/chart) so one screen, one CSV writer and one PDF template serve all ten. Default range: last 30 days. | Less code, consistent exports. |
 | 52 | Reports are owner-only as a whole; the salesman dashboard shows bill counts and alerts but no money totals, profit or supplier dues. | Spec role split. |
+| 53 | `db:seed` runs the full demo (DemoSeeder) when DEMO_MODE is on or the app is local/testing; otherwise InitialSeeder creates only the shop and one owner (OWNER_EMAIL/OWNER_PASSWORD or a printed random password). | A real shop must never get fake data; development always has some. |
+| 54 | Demo data is produced by the real services while the clock is moved back day by day (90 days), not by inserting rows. | The ledger, invoice numbers, profit and activity log are then exactly what the app would create; `stock:verify` passes on it. |
+| 55 | Demo brand and manufacturer names are generated from syllables / Bangladeshi river names (all fictional); generic names, strengths and price ranges are realistic. | Spec: fictional brands, realistic generics. |
+| 56 | Backups are database-only (`backup:run --only-db`) nightly at 02:00, kept on the local disk under `pharmacy-backups/`, downloadable by the owner from /backups; "Back up now" button too. | Code is in git; the shop's data is what needs saving. |
+| 57 | `demo:reset` refuses to run unless DEMO_MODE is on (or `--force`); `DB::prohibitDestructiveCommands` is relaxed only in demo mode. | Protects a real shop's data from a mistaken reset. |
+| 58 | Daily `alerts:daily` (08:00) writes the alert summary to the activity log and, only if the owner turns it on in Settings, queues baki reminders for overdue customers through the SMS service (log driver). Nightly `stock:verify` at 03:00. | Safe by default: no SMS leaves the system. |
+| 59 | Baki reminder text is Bangla first with an English line after it in the same message. | Spec: "Bangla with English fallback". |
+| 60 | Owner cannot demote or deactivate their own account. Deactivated users are logged out on their next request. | Avoids locking the shop out. |

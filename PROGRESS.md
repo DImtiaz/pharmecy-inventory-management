@@ -64,8 +64,9 @@ Read this file and DECISIONS.md first after a restart. `[x]` = done.
 - [x] Commit "Phase 9"
 
 ## Phase 10 — Ops
-- [ ] Activity log, SMS log service, scheduled jobs, backups, demo:reset, full demo seeders
-- [ ] Commit "Phase 10"
+- [x] Activity log, SMS log service, scheduled jobs, backups, demo:reset, full demo seeders
+- [x] Users management, shop settings (logo, licence, thresholds, printer width)
+- [x] Commit "Phase 10"
 
 ## Phase 11 — Polish
 - [ ] Keyboard pass, responsive check, Bangla pass, README, final verification

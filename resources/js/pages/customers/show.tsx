@@ -1,5 +1,5 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
-import { Banknote, Pencil, Printer, Trash2 } from 'lucide-react';
+import { Banknote, MessageSquareText, Pencil, Printer, Trash2 } from 'lucide-react';
 import { StatusBadge } from '@/components/badges';
 import { ConfirmDialog } from '@/components/confirm-dialog';
 import { Page, PageHeader } from '@/components/page-header';
@@ -45,6 +45,15 @@ export default function CustomerShow({ customer: c, sales, payments, returns }: 
                                 due={c.due}
                                 trigger={<Button><Banknote /> {t('Receive payment')}</Button>}
                             />
+                        )}
+                        {num(c.due) > 0 && (
+                            <Button
+                                variant="outline"
+                                onClick={() => router.post(`/customers/${c.id}/remind`, {}, { preserveScroll: true })}
+                                title={t('Logged in the SMS log; no real SMS is sent until a gateway is configured.')}
+                            >
+                                <MessageSquareText /> {t('Baki reminder')}
+                            </Button>
                         )}
                         <Button variant="outline" asChild>
                             <Link href={`/customers/${c.id}/edit`}><Pencil /> {t('Edit')}</Link>
