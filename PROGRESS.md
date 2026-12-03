@@ -40,11 +40,11 @@ Read this file and DECISIONS.md first after a restart. `[x]` = done.
 - [x] Commit "Phase 5"
 
 ## Phase 6 — POS
-- [ ] PDF service (mPDF) + purchase PDF + supplier payment receipt (links already in UI)
-- [ ] POS screen (keyboard-first, scanner, FEFO, units, discounts w/ cap, split payments, hold bill)
-- [ ] Sales list/detail, thermal receipt + A5 PDF, void
-- [ ] Tests
-- [ ] Commit "Phase 6"
+- [x] PDF service (mPDF) + purchase PDF + supplier payment receipt (links already in UI)
+- [x] POS screen (keyboard-first, scanner, FEFO, units, discounts w/ cap, split payments, hold bill)
+- [x] Sales list/detail, thermal receipt + A5 PDF, void
+- [x] Tests
+- [x] Commit "Phase 6"
 
 ## Phase 7 — Customers & returns
 - [ ] Customers CRUD, baki, payments

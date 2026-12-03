@@ -36,3 +36,10 @@
 | 32 | Voiding a purchase keeps any payment made with it; that money then shows as supplier credit (negative due). | Money really was paid; owner settles it with the supplier. |
 | 33 | Opening stock import matches medicines by barcode, else brand name (+ strength when given); ambiguous names are reported. Valid rows import in one transaction, others are reported. Expired batches are allowed (they exist on shelves) and flagged in the preview. | Practical for first-day setup. |
 | 34 | Draft = one per user, autosaved every 5 s while dirty, restored on the create page, deleted when the purchase is saved. Photos are not part of the draft. | Survives reloads/power cuts as the spec asks. |
+| 35 | Salesman discount cap is checked per line **and** on the whole bill (total discount ÷ MRP total ≤ max %). Owner has no cap. | Stops splitting a big discount across lines. |
+| 36 | A bill discount is spread over the lines in proportion (last line takes the rounding), so each sale line stores its exact net amount. | Customer returns refund the exact paid price. |
+| 37 | Payments: only cash can exceed the bill (gives change); bKash/Nagad/card/baki together may not exceed the total. Stored payment rows are net (cash minus change), so they sum to the bill total. | Correct cash-drawer and method reports. |
+| 38 | A sale is voidable by the owner only while it has no returns (otherwise use a return). | Keeps return and void maths simple and auditable. |
+| 39 | POS default sale unit is strip when the medicine has strips, else the smallest unit. Out-of-stock picks auto-search the generic name to offer other brands. | Most common counter sale in BD; spec's "generic shows all brands". |
+| 40 | Thermal receipt is an HTML page (`/sales/{id}/receipt`) styled for 80 mm (58 mm if set) that calls `window.print()`; A5 PDF via mPDF. | Spec: browser print for thermal; PDF for A5. |
+| 41 | POS uses its own full-screen layout (no sidebar) and native selects for speed/keyboard use. Shortcuts: F2 search, +/− qty, Del remove, Alt+↑/↓ select line, F4 hold, F7 reprint last, F8 new, F9 pay. | Keyboard-first at a 1366×768 counter. |

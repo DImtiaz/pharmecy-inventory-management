@@ -1,11 +1,14 @@
 <?php
 
 use App\Http\Controllers\CatalogImportController;
+use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\LookupController;
 use App\Http\Controllers\MedicineController;
 use App\Http\Controllers\OpeningStockController;
+use App\Http\Controllers\PosController;
 use App\Http\Controllers\PurchaseController;
+use App\Http\Controllers\SaleController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\SupplierPaymentController;
 use Illuminate\Support\Facades\Route;
@@ -49,6 +52,10 @@ Route::middleware(['auth'])->group(function () {
         Route::post('purchases/{purchase}', [PurchaseController::class, 'update'])->name('purchases.update');
         Route::resource('purchases', PurchaseController::class)->only(['index', 'create', 'store', 'show', 'edit']);
 
+        Route::get('purchases/{purchase}/pdf', [DocumentController::class, 'purchase'])->name('purchases.pdf');
+        Route::get('supplier-payments/{payment}/pdf', [DocumentController::class, 'supplierPayment'])->name('supplier-payments.pdf');
+        Route::post('sales/{sale}/void', [SaleController::class, 'void'])->name('sales.void');
+
         Route::get('stock/opening', [OpeningStockController::class, 'create'])->name('stock.opening');
         Route::get('stock/opening/template', [OpeningStockController::class, 'template'])->name('stock.opening.template');
         Route::post('stock/opening/preview', [OpeningStockController::class, 'preview'])->name('stock.opening.preview');
@@ -56,6 +63,19 @@ Route::middleware(['auth'])->group(function () {
     });
 
     // Shared by owner and salesman.
+    Route::get('pos', [PosController::class, 'index'])->name('pos');
+    Route::post('pos/sales', [PosController::class, 'store'])->name('pos.store');
+    Route::get('pos/batches/{medicine}', [PosController::class, 'batches'])->name('pos.batches');
+    Route::post('pos/held', [PosController::class, 'hold'])->name('pos.hold');
+    Route::delete('pos/held/{heldBill}', [PosController::class, 'releaseHeld'])->name('pos.held.release');
+    Route::get('pos/customers', [PosController::class, 'customers'])->name('pos.customers');
+    Route::post('pos/customers', [PosController::class, 'createCustomer'])->name('pos.customers.store');
+
+    Route::get('sales', [SaleController::class, 'index'])->name('sales.index');
+    Route::get('sales/{sale}', [SaleController::class, 'show'])->name('sales.show');
+    Route::get('sales/{sale}/receipt', [SaleController::class, 'receipt'])->name('sales.receipt');
+    Route::get('sales/{sale}/pdf', [SaleController::class, 'pdf'])->name('sales.pdf');
+
     Route::get('medicines', [MedicineController::class, 'index'])->name('medicines.index');
     Route::get('medicines-search', [MedicineController::class, 'search'])->name('medicines.search');
     Route::get('medicines/{medicine}', [MedicineController::class, 'show'])->name('medicines.show');

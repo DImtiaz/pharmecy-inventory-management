@@ -8,7 +8,11 @@ import { useT } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import type { MedicineSearchResult } from '@/types/models';
 
-export type MedicineAutocompleteHandle = { focus: () => void };
+export type MedicineAutocompleteHandle = {
+    focus: () => void;
+    setQuery: (q: string) => void;
+    isEmpty: () => boolean;
+};
 
 type Props = {
     onSelect: (medicine: MedicineSearchResult) => void;
@@ -34,7 +38,14 @@ export const MedicineAutocomplete = forwardRef<MedicineAutocompleteHandle, Props
         const pendingEnter = useRef(false);
         const abortRef = useRef<AbortController | null>(null);
 
-        useImperativeHandle(ref, () => ({ focus: () => inputRef.current?.focus() }));
+        useImperativeHandle(ref, () => ({
+            focus: () => inputRef.current?.focus(),
+            setQuery: (text: string) => {
+                setQ(text);
+                inputRef.current?.focus();
+            },
+            isEmpty: () => q.trim() === '',
+        }));
 
         const choose = (m: MedicineSearchResult) => {
             onSelect(m);
