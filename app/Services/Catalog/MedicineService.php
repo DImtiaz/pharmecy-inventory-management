@@ -17,8 +17,16 @@ class MedicineService
     public function save(array $data, array $barcodes, ?Medicine $medicine = null): Medicine
     {
         return DB::transaction(function () use ($data, $barcodes, $medicine) {
+            $isEdit = $medicine !== null;
             $medicine ??= new Medicine;
-            $medicine->fill($data)->save();
+            $medicine->fill($data);
+
+            // An owner edit protects the row from being overwritten by catalog:import.
+            if ($isEdit && $medicine->isDirty()) {
+                $medicine->edited_by_user = true;
+            }
+
+            $medicine->save();
             $this->syncBarcodes($medicine, $barcodes);
 
             return $medicine;

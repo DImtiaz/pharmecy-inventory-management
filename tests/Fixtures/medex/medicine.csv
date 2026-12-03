@@ -1,0 +1,8 @@
+brand id,brand name,type,slug,dosage form,generic,strength,manufacturer,package container,Package Size
+1,Fixol,allopathic,fixol-tab,Tablet,Paracetamol,500 mg,Alpha Labs Ltd.,"Unit Price: ৳ 1.20,(10's pack: ৳ 612.37),",(10's pack: ৳ 612.37)
+2,Fixol,allopathic,fixol-syp,Syrup,Paracetamol,120 mg/5 ml,Alpha Labs Ltd.,"60 ml bottle: ৳ 35.55,100 ml bottle: ৳ 50.00",
+3,Dermix,allopathic,dermix,Ointment,Neomycin + Bacitracin,,Beta Pharma,Unit Price: ৳ 77.77,
+4,Fixol,allopathic,fixol-tab-dup,Tablet,Paracetamol,500 mg,Alpha Labs Ltd.,"Unit Price: ৳ 1.30,(20's pack: ৳ 26.00),",(20's pack: ৳ 26.00)
+5,Tulsi Plus,herbal,tulsi,Syrup,Ocimum sanctum,,Herbal House,100 ml bottle: ৳ 90.00,
+6,Ceftrix,allopathic,ceftrix,IM/IV Injection,Ceftriaxone,1 gm/vial,Beta Pharma,"1 gm vial: ৳ 190.00,(5's pack: ৳ 950.00),",(5's pack: ৳ 950.00)
+7,,allopathic,nobrand,Tablet,Something,5 mg,Beta Pharma,Unit Price: ৳ 1.00,

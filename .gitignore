@@ -42,3 +42,6 @@ yarn-error.log
 /boost.json
 /opencode.json
 /opencode.jsonc
+
+# MedEx catalog dataset and its import report (third-party data, not committed)
+/storage/app/catalog/*.csv

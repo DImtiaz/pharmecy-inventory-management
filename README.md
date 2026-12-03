@@ -156,6 +156,37 @@ Open http://localhost:8000 and log in.
 
 **Installing on the shop's own PC (offline).** The same steps work on a Windows or Linux PC with [Laragon](https://laragon.org/) or XAMPP. Use MySQL, run `npm run build` once, and open the site from the counter's browser. Fonts and all assets are bundled, so no internet connection is needed. Copy a backup from the Backups screen to a pen drive regularly.
 
+## Medicine catalog
+
+The app does not ship with Bangladesh's medicine list. You can load about 21,000 registered brands from a public dataset scraped from MedEx in 2022.
+
+1. Download the **"Assorted Medicine Dataset of Bangladesh"** from Kaggle (search for that name). Check the dataset's licence and MedEx's terms before using it commercially.
+2. Put these three files in `storage/app/catalog/`: `medicine.csv`, `manufacturer.csv` and `dosage form.csv`. They are git-ignored and never committed.
+3. Run:
+
+```bash
+php artisan catalog:import --dry-run        # check first: prints the summary, saves nothing
+php artisan catalog:import                  # allopathic medicines only (~21,300 rows, about a second)
+php artisan catalog:import --include-herbal # also the ~350 herbal products
+php artisan catalog:import --path=/other/folder
+```
+
+What it imports:
+- brand name, generic name, strength, dosage form and manufacturer, plus allopathic/herbal type
+- the pack size (for example "10's pack" becomes 10; a bottle, tube or vial becomes 1)
+- the original dosage form name, mapped to the app's own forms (tablet, capsule, syrup and so on)
+
+What it does **not** import is any price. MRP and purchase price come only from purchase entries in the app, because 2022 prices are out of date.
+
+Each imported medicine is marked with source `medex_2022`, so it can be told apart from medicines added by hand. Rows without a strength are still imported.
+
+Re-running the import is safe:
+- Rows are matched on brand + strength + dosage form + manufacturer, so no duplicates are created.
+- Unedited medicines are updated if the file changed.
+- A medicine the owner has edited in the app, or added by hand, is never overwritten.
+
+Duplicates within the file (the first row is kept), herbal rows and incomplete rows are listed with their line number and reason in `storage/app/catalog/import-report.csv`.
+
 ## Catalog CSV format
 
 Download the template from **Medicines → Import** (or see `resources/samples/catalog-template.csv`). CSV and XLSX are both accepted.

@@ -48,6 +48,8 @@ class Medicine extends Model
             'prescription_required' => 'boolean',
             'controlled' => 'boolean',
             'is_active' => 'boolean',
+            'pieces_per_pack' => 'integer',
+            'edited_by_user' => 'boolean',
         ];
     }
 
