@@ -8,7 +8,7 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Storage;
 
 #[Signature('demo:reset {--force : Run even when DEMO_MODE is off}')]
-#[Description('Wipe the database and reseed the Shapla Pharmacy demo data')]
+#[Description('Wipe the database and reseed the GreenLife Pharmacy demo data')]
 class DemoReset extends Command
 {
     public function handle(): int

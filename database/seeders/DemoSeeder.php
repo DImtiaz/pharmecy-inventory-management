@@ -36,7 +36,7 @@ use Illuminate\Support\Facades\Hash;
 use Throwable;
 
 /**
- * Demo data for "Shapla Pharmacy", Mirpur (fictional): ~300 medicines with
+ * Demo data for "GreenLife Pharmacy", Mirpur (fictional): ~300 medicines with
  * fictional brands and manufacturers, 8 suppliers, 40 customers and ~3 months
  * of purchases, sales, baki, returns and adjustments.
  *
@@ -133,7 +133,7 @@ class DemoSeeder extends Seeder
     private function shopAndUsers(): void
     {
         Shop::current()->update([
-            'name' => 'Shapla Pharmacy',
+            'name' => 'GreenLife Pharmacy',
             'address' => 'House 12, Road 3, Section 6, Mirpur, Dhaka 1216',
             'phone' => '01711000000',
             'licence_no' => 'DL-DHK-000000 (demo)',

@@ -7,7 +7,7 @@ use Illuminate\Database\Seeder;
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Demo mode (or local development) gets the full Shapla Pharmacy demo data.
+     * Demo mode (or local development) gets the full GreenLife Pharmacy demo data.
      * A real install gets only the shop and one owner account.
      */
     public function run(): void

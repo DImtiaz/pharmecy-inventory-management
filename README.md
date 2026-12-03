@@ -133,7 +133,7 @@ DB_PASSWORD=secret
 
 ```bash
 # Demo: set DEMO_MODE=true in .env, then
-php artisan migrate --seed          # Shapla Pharmacy: ~300 medicines, 3 months of sales, takes ~15 s
+php artisan migrate --seed          # GreenLife Pharmacy: ~300 medicines, 3 months of sales, takes ~15 s
 
 # Real shop: keep DEMO_MODE=false, set OWNER_EMAIL / OWNER_PASSWORD, then
 php artisan migrate --seed          # creates only the shop and the owner account

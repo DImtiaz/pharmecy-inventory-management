@@ -160,7 +160,7 @@ Stock entry is the shop owner's biggest pain. It must be fast and hard to get wr
 - No secrets in the repo. `.env.example` complete.
 
 ## Seed data (demo mode)
-- Shop: "Shapla Pharmacy", Mirpur, Dhaka (fictional).
+- Shop: "GreenLife Pharmacy", Mirpur, Dhaka (fictional).
 - ~300 medicines with realistic generic names, strengths and forms, using **fictional brand and manufacturer names** (real catalog comes in via import).
 - 8 suppliers, 40 customers with Bangladeshi names and 01XXXXXXXXX phones.
 - Batches with a spread of expiries: some expired, some expiring within 30/60/90 days, most long-dated.
