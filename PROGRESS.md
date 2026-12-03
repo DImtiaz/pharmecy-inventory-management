@@ -1,0 +1,73 @@
+# PROGRESS
+
+Read this file and DECISIONS.md first after a restart. `[x]` = done.
+
+## Phase 1 — Setup
+- [x] Laravel 13 React starter kit (Inertia 3, React 19, TS, Tailwind 4, shadcn) + Pest
+- [x] Packages: mpdf, spatie/simple-excel, spatie/laravel-activitylog, spatie/laravel-backup, recharts, @tanstack/react-table v8, @fontsource/hind-siliguri
+- [x] Roles (owner/salesman) on users, Gates, `owner` middleware, registration disabled
+- [x] Base layout + role-aware sidebar, local fonts (no CDN)
+- [x] Language toggle (en/bn) + `t()` helper via shared props
+- [x] GitHub Actions: Pest + Pint
+- [x] Commit "Phase 1"
+
+## Phase 2 — Database
+- [ ] Migrations: shops, settings, users(role/shop/locale), manufacturers, categories, medicines, medicine_barcodes, suppliers, customers, batches, stock_movements, purchases, purchase_items, purchase_drafts, supplier_payments, supplier_returns(+items), sales, sale_items, sale_item_batches, sale_payments, held_bills, customer_payments, customer_returns(+items), stock_adjustments(+items), number_sequences, sms_logs
+- [ ] Models + relations + factories
+- [ ] Commit "Phase 2"
+
+## Phase 3 — Stock ledger
+- [ ] StockLedger service (row lock, movement + cached qty in one transaction)
+- [ ] UnitConverter
+- [ ] FefoAllocator
+- [ ] `stock:verify` command
+- [ ] Tests: ledger, units, FEFO, concurrency, verify
+- [ ] Commit "Phase 3"
+
+## Phase 4 — Master data
+- [ ] Medicines CRUD + search endpoint + list filters + detail
+- [ ] Manufacturers, categories, suppliers CRUD
+- [ ] Catalog import (CSV/XLSX) + sample template + tests
+- [ ] Commit "Phase 4"
+
+## Phase 5 — Purchases
+- [ ] Guided purchase entry (autocomplete, last values, packs, MM/YY expiry, warnings, review, drafts, photo)
+- [ ] Purchase list/detail, void/edit by owner via reversing movements
+- [ ] Supplier payments
+- [ ] Opening stock import (preview + errors, all-or-nothing)
+- [ ] Tests
+- [ ] Commit "Phase 5"
+
+## Phase 6 — POS
+- [ ] POS screen (keyboard-first, scanner, FEFO, units, discounts w/ cap, split payments, hold bill)
+- [ ] Sales list/detail, thermal receipt + A5 PDF, void
+- [ ] Tests
+- [ ] Commit "Phase 6"
+
+## Phase 7 — Customers & returns
+- [ ] Customers CRUD, baki, payments
+- [ ] Customer returns, supplier returns
+- [ ] Tests
+- [ ] Commit "Phase 7"
+
+## Phase 8 — Stock
+- [ ] Stock views (by medicine / batch), expiry view
+- [ ] Adjustments, stock count, expired write-off
+- [ ] Reorder list (print/export)
+- [ ] Commit "Phase 8"
+
+## Phase 9 — Dashboard & reports
+- [ ] Role-aware dashboard + alerts + bell
+- [ ] Reports + CSV/PDF export
+- [ ] Commit "Phase 9"
+
+## Phase 10 — Ops
+- [ ] Activity log, SMS log service, scheduled jobs, backups, demo:reset, full demo seeders
+- [ ] Commit "Phase 10"
+
+## Phase 11 — Polish
+- [ ] Keyboard pass, responsive check, Bangla pass, README, final verification
+- [ ] Commit "Phase 11"
+
+## Known issues
+(none yet)
