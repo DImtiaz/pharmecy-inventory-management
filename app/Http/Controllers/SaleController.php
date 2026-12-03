@@ -76,7 +76,8 @@ class SaleController extends Controller
                 'voided_at' => $sale->voided_at?->toISOString(),
                 'voided_by' => $sale->voidedBy?->name,
                 'void_reason' => $sale->void_reason,
-                'profit' => $owner ? number_format((float) $sale->total - (float) $sale->cost_total, 2, '.', '') : null,
+                // Owner only: the key is left out entirely for salesmen.
+                ...($owner ? ['profit' => number_format((float) $sale->total - (float) $sale->cost_total, 2, '.', '')] : []),
                 'items' => $sale->items->map(fn ($i) => [
                     'id' => $i->id,
                     'medicine_id' => $i->medicine_id,
