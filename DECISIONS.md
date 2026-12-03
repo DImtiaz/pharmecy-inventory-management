@@ -47,3 +47,6 @@
 | 43 | Refund = the line's net paid price per piece; the last return of a line refunds the exact remainder. "Adjust against baki" is only allowed up to the customer's current baki. | Refunds never exceed what was paid; no negative baki. |
 | 44 | Salesmen may create/edit customers and receive baki payments; only the owner can delete a customer, and not while baki remains. | Spec gives salesmen baki collection; deletion is destructive. |
 | 45 | Supplier returns are valued at the batch purchase price and reduce the supplier due by that amount. | Matches how depots credit returns. |
+| 46 | Stock and expiry screens are open to salesmen (they need stock and near-expiry), but purchase price, supplier and cost valuation are stripped from their props. Adjustments, counts and the reorder list are owner-only. | Spec role split. |
+| 47 | Damage/lost/write-off quantities are entered in pieces; a stock count posts `adjustment_count` movements (+ or −) only for batches whose count differs, as one ADJ document with the rack/category as scope. | Pieces are exact; one document per count is easy to audit. |
+| 48 | Reorder suggested qty = (reorder level − stock) + last 30 days' net sales, at least the reorder level, rounded up to whole largest packs. | Covers a month of demand plus the safety level. |

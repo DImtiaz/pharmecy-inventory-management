@@ -11,6 +11,10 @@ use App\Http\Controllers\OpeningStockController;
 use App\Http\Controllers\PosController;
 use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\SaleController;
+use App\Http\Controllers\Stock\AdjustmentController;
+use App\Http\Controllers\Stock\ReorderController;
+use App\Http\Controllers\Stock\StockController;
+use App\Http\Controllers\Stock\StockCountController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\SupplierPaymentController;
 use App\Http\Controllers\SupplierReturnController;
@@ -66,6 +70,17 @@ Route::middleware(['auth'])->group(function () {
         Route::get('stock/opening/template', [OpeningStockController::class, 'template'])->name('stock.opening.template');
         Route::post('stock/opening/preview', [OpeningStockController::class, 'preview'])->name('stock.opening.preview');
         Route::post('stock/opening', [OpeningStockController::class, 'store'])->name('stock.opening.store');
+
+        Route::get('adjustments', [AdjustmentController::class, 'index'])->name('adjustments.index');
+        Route::get('adjustments/create', [AdjustmentController::class, 'create'])->name('adjustments.create');
+        Route::get('adjustments/batches/{medicine}', [AdjustmentController::class, 'batches'])->name('adjustments.batches');
+        Route::post('adjustments', [AdjustmentController::class, 'store'])->name('adjustments.store');
+        Route::get('adjustments/{adjustment}', [AdjustmentController::class, 'show'])->name('adjustments.show');
+        Route::get('stock-counts', [StockCountController::class, 'create'])->name('stock-counts.create');
+        Route::post('stock-counts', [StockCountController::class, 'store'])->name('stock-counts.store');
+        Route::get('reorder', [ReorderController::class, 'index'])->name('reorder.index');
+        Route::get('reorder/csv', [ReorderController::class, 'csv'])->name('reorder.csv');
+        Route::get('reorder/pdf', [ReorderController::class, 'pdf'])->name('reorder.pdf');
     });
 
     // Shared by owner and salesman.
@@ -89,6 +104,9 @@ Route::middleware(['auth'])->group(function () {
     Route::get('sales/{sale}', [SaleController::class, 'show'])->name('sales.show');
     Route::get('sales/{sale}/receipt', [SaleController::class, 'receipt'])->name('sales.receipt');
     Route::get('sales/{sale}/pdf', [SaleController::class, 'pdf'])->name('sales.pdf');
+
+    Route::get('stock', [StockController::class, 'index'])->name('stock.index');
+    Route::get('expiry', [StockController::class, 'expiry'])->name('stock.expiry');
 
     Route::get('medicines', [MedicineController::class, 'index'])->name('medicines.index');
     Route::get('medicines-search', [MedicineController::class, 'search'])->name('medicines.search');

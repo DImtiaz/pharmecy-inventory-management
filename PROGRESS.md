@@ -53,10 +53,10 @@ Read this file and DECISIONS.md first after a restart. `[x]` = done.
 - [x] Commit "Phase 7"
 
 ## Phase 8 — Stock
-- [ ] Stock views (by medicine / batch), expiry view
-- [ ] Adjustments, stock count, expired write-off
-- [ ] Reorder list (print/export)
-- [ ] Commit "Phase 8"
+- [x] Stock views (by medicine / batch), expiry view
+- [x] Adjustments, stock count, expired write-off
+- [x] Reorder list (print/export)
+- [x] Commit "Phase 8"
 
 ## Phase 9 — Dashboard & reports
 - [ ] Role-aware dashboard + alerts + bell
